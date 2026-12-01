@@ -1,0 +1,13 @@
+node_modules/
+*.vsix
+
+# macOS
+.DS_Store
+._*
+.smbdelete*
+.Spotlight-V100
+.Trashes
+
+# Logs
+*.log
+npm-debug.log*

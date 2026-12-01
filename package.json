@@ -1,0 +1,44 @@
+{
+  "name": "appledouble-hide",
+  "displayName": "AppleDouble Hide",
+  "description": "Hides AppleDouble (._*) and .smbdelete* files from the explorer and search",
+  "version": "0.1.0",
+  "publisher": "affix",
+  "license": "MIT",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "command": "appledouble.toggle", "title": "AppleDouble: Toggle Hiding" },
+      { "command": "appledouble.hide", "title": "AppleDouble: Hide Files" },
+      { "command": "appledouble.show", "title": "AppleDouble: Show Files" }
+    ],
+    "configuration": {
+      "title": "AppleDouble Hide",
+      "properties": {
+        "appledouble.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Hide the configured patterns. Applied to user settings on startup and when changed."
+        },
+        "appledouble.patterns": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["**/._*", "**/.smbdelete*"],
+          "description": "Glob patterns to hide."
+        },
+        "appledouble.alsoExcludeFrom": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["files.exclude", "search.exclude", "files.watcherExclude"]
+          },
+          "default": ["files.exclude", "search.exclude"],
+          "description": "Settings the patterns are merged into."
+        }
+      }
+    }
+  }
+}
